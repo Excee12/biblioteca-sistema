@@ -137,5 +137,5 @@ Este proyecto fue desarrollado con asistencia de herramientas de inteligencia ar
 
 ## Autor
 
-Estudiante – Ingeniería Informática  
+Estudiante – Ingeniería Informática - Excequiel Gomez
 Sede Curicó – Diciembre 2026
