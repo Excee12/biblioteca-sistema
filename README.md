@@ -128,8 +128,8 @@ biblioteca_sistema/
 
 6. WhiteNoise ya está configurado → los archivos estáticos funcionan sin configuración extra.
 
-> **Importante**: Después de desplegar, agrega la URL pública aquí y en la entrega:
-> `https://TU-APP.onrender.com`
+URL publica
+> https://biblioteca-sistema-1t9q.onrender.com
 
 ## Declaración de uso de IA
 
