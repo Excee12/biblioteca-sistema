@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Préstamo #{{ prestamo.id }}{% endblock %}
+{% block content %}
+<div class="navbar-top d-flex justify-content-between">
+    <h4 class="mb-0">Préstamo #{{ prestamo.id }}</h4>
+    <div>
+        {% if es_bibliotecario %}
+        <a href="{% url 'prestamo_cambiar_estado' prestamo.pk %}" class="btn btn-primary btn-sm">Cambiar Estado</a>
+        {% endif %}
+        <a href="{% url 'prestamo_list' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <p><strong>Libro:</strong> {{ prestamo.libro.titulo }}</p>
+        <p><strong>Usuario:</strong> {{ prestamo.usuario.get_full_name|default:prestamo.usuario.username }}</p>
+        <p><strong>Estado:</strong> <span class="badge bg-primary">{{ prestamo.get_estado_display }}</span></p>
+        <p><strong>Fecha solicitud:</strong> {{ prestamo.fecha_solicitud|date:"d/m/Y H:i" }}</p>
+        <p><strong>Fecha préstamo:</strong> {{ prestamo.fecha_prestamo|date:"d/m/Y H:i"|default:"—" }}</p>
+        <p><strong>Devolución esperada:</strong> {{ prestamo.fecha_devolucion_esperada|date:"d/m/Y"|default:"—" }}</p>
+        <p><strong>Devolución real:</strong> {{ prestamo.fecha_devolucion_real|date:"d/m/Y H:i"|default:"—" }}</p>
+        <p><strong>Observaciones:</strong> {{ prestamo.observaciones|default:"—" }}</p>
+    </div>
+</div>
+{% endblock %}

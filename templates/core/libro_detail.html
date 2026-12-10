@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ libro.titulo }}{% endblock %}
+{% block content %}
+<div class="navbar-top d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">{{ libro.titulo }}</h4>
+    <div>
+        {% if es_bibliotecario %}
+        <a href="{% url 'libro_edit' libro.pk %}" class="btn btn-outline-primary btn-sm">Editar</a>
+        {% endif %}
+        <a href="{% url 'libro_list' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-8">
+                <p><strong>ISBN:</strong> {{ libro.isbn|default:"—" }}</p>
+                <p><strong>Categoría:</strong> {{ libro.categoria.nombre }}</p>
+                <p><strong>Autores:</strong>
+                    {% for a in libro.autores.all %}{{ a.nombre_completo }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}
+                </p>
+                <p><strong>Editorial:</strong> {{ libro.editorial|default:"—" }}</p>
+                <p><strong>Año:</strong> {{ libro.anio_publicacion|default:"—" }}</p>
+                <p><strong>Estado:</strong>
+                    <span class="badge {% if libro.estado == 'disponible' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                        {{ libro.get_estado_display }}
+                    </span>
+                </p>
+                <p><strong>Ejemplares:</strong> {{ libro.ejemplares_disponibles }} / {{ libro.cantidad_ejemplares }}</p>
+                <p>{{ libro.descripcion|default:"Sin descripción." }}</p>
+            </div>
+            <div class="col-md-4 text-end">
+                {% if libro.esta_disponible and not es_bibliotecario %}
+                <a href="{% url 'prestamo_solicitar' libro.pk %}" class="btn btn-primary">Solicitar Préstamo</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

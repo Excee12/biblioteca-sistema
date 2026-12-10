@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Mi Perfil{% endblock %}
+{% block content %}
+<div class="navbar-top d-flex justify-content-between">
+    <h4 class="mb-0">Mi Perfil</h4>
+    <a href="{% url 'cambiar_password' %}" class="btn btn-outline-primary btn-sm">Cambiar Contraseña</a>
+</div>
+<div class="card border-0 shadow-sm"><div class="card-body">
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+<p><strong>Rol:</strong> {{ perfil.get_rol_display }}</p>
+<button class="btn btn-primary">Guardar cambios</button>
+</form></div></div>
+{% endblock %}

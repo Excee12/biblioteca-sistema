@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Confirmar Eliminación{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm">
+<div class="card-body text-center py-5">
+<h4>¿Eliminar {{ tipo }}?</h4>
+<p class="text-muted">{{ objeto }}</p>
+<form method="post">{% csrf_token %}
+<button class="btn btn-danger">Sí, eliminar</button>
+<a href="javascript:history.back()" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="navbar-top d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">Dashboard</h4>
+    <span class="text-muted">{{ user.get_full_name|default:user.username }}</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card card-stat">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted mb-1">Libros</h6>
+                        <h3 class="mb-0">{{ total_libros }}</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 rounded-3 p-3">
+                        <i class="bi bi-book text-primary fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted mb-1">Préstamos Activos</h6>
+                        <h3 class="mb-0">{{ prestamos_activos }}</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 rounded-3 p-3">
+                        <i class="bi bi-arrow-left-right text-success fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted mb-1">Atrasados</h6>
+                        <h3 class="mb-0 text-danger">{{ prestamos_atrasados }}</h3>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 rounded-3 p-3">
+                        <i class="bi bi-exclamation-triangle text-danger fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stat">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="text-muted mb-1">Disponibles</h6>
+                        <h3 class="mb-0">{{ libros_disponibles }}</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 rounded-3 p-3">
+                        <i class="bi bi-check-circle text-info fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0">Préstamos por Estado</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="chartEstados" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0">Libros por Categoría</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="chartCategorias" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between">
+                <h6 class="mb-0">Actividad Reciente</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Acción</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for h in actividad_reciente %}
+                            <tr>
+                                <td>{{ h.usuario.username|default:"Sistema" }}</td>
+                                <td><small>{{ h.descripcion|truncatechars:60 }}</small></td>
+                                <td><small>{{ h.fecha|date:"d/m H:i" }}</small></td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="text-center text-muted">Sin actividad</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0">{% if es_bibliotecario %}Resumen del Sistema{% else %}Mis Préstamos{% endif %}</h6>
+            </div>
+            <div class="card-body">
+                {% if es_bibliotecario %}
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Total Préstamos</span><strong>{{ total_prestamos }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Usuarios Activos</span><strong>{{ total_usuarios }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Categorías</span><strong>{{ total_categorias }}</strong>
+                    </li>
+                </ul>
+                {% else %}
+                {% for p in mis_prestamos %}
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                    <div>
+                        <div class="fw-semibold">{{ p.libro.titulo|truncatechars:30 }}</div>
+                        <small class="text-muted">{{ p.get_estado_display }}</small>
+                    </div>
+                    <a href="{% url 'prestamo_detail' p.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">No tienes préstamos.</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const ctx1 = document.getElementById('chartEstados');
+new Chart(ctx1, {
+    type: 'doughnut',
+    data: {
+        labels: {{ estados_labels|safe }},
+        datasets: [{
+            data: {{ estados_data|safe }},
+            backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6c757d']
+        }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+});
+
+const ctx2 = document.getElementById('chartCategorias');
+new Chart(ctx2, {
+    type: 'bar',
+    data: {
+        labels: {{ cat_labels|safe }},
+        datasets: [{
+            label: 'Libros',
+            data: {{ cat_data|safe }},
+            backgroundColor: '#0d6efd'
+        }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

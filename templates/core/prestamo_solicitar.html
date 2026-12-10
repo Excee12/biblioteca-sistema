@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Solicitar Préstamo{% endblock %}
+{% block content %}
+<div class="navbar-top"><h4 class="mb-0">Solicitar Préstamo</h4></div>
+<div class="card border-0 shadow-sm"><div class="card-body">
+<p>¿Deseas solicitar el préstamo de <strong>{{ libro.titulo }}</strong>?</p>
+<p>Ejemplares disponibles: {{ libro.ejemplares_disponibles }}</p>
+<form method="post">{% csrf_token %}
+<button class="btn btn-primary">Confirmar Solicitud</button>
+<a href="{% url 'libro_detail' libro.pk %}" class="btn btn-outline-secondary">Cancelar</a>
+</form></div></div>
+{% endblock %}
